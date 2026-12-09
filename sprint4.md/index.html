@@ -223,3 +223,226 @@
               </div>
             </div>
           </div>
+<!-- Panel Kontrol Pintar -->
+          <aside class="control-panel glass-card">
+            <div class="panel-tabs" role="tablist">
+              <button class="tab-btn active" data-tab="ac" type="button">❄️ AC</button>
+              <button class="tab-btn" data-tab="lamp" type="button">💡 Lampu</button>
+              <button class="tab-btn" data-tab="climate" type="button">🌡 Suhu & Lembap</button>
+            </div>
+
+            <!-- TAB KONTROL AC -->
+            <div id="tab-ac" class="tab-pane active">
+              <div class="panel-top">
+                <div>
+                  <h2>Remote AC Pintar</h2>
+                  <p class="panel-desc">Atur suhu target, kecepatan angin, dan swing</p>
+                </div>
+                <span id="acStatusBadge" class="status-badge active">AKTIF</span>
+              </div>
+
+              <button id="btnPower" class="power-btn is-on" type="button">
+                <span>⏻</span>
+                <span id="powerBtnText">Matikan AC</span>
+              </button>
+
+              <div class="temp-controller">
+                <button id="btnTempDown" class="circle-btn" type="button">−</button>
+                <div class="temp-readout">
+                  <span id="remoteTempDisplay" class="temp-number">22°C</span>
+                  <span id="tempFeelLabel" class="temp-feel">Sejuk Nyaman</span>
+                </div>
+                <button id="btnTempUp" class="circle-btn" type="button">+</button>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label">Kecepatan Angin</label>
+                <div class="segmented-grid">
+                  <button class="seg-btn speed-btn" data-speed="low" type="button">Low</button>
+                  <button class="seg-btn speed-btn active" data-speed="medium" type="button">Medium</button>
+                  <button class="seg-btn speed-btn" data-speed="turbo" type="button">Turbo</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label">Arah Hembusan (Swing)</label>
+                <button id="btnSwing" class="toggle-btn active" type="button">
+                  <span>Swing Otomatis</span>
+                  <span id="swingStateText" class="toggle-pill">ON</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- TAB KONTROL LAMPU -->
+            <div id="tab-lamp" class="tab-pane">
+              <div class="panel-top">
+                <div>
+                  <h2>Kontrol Lampu Kamar</h2>
+                  <p class="panel-desc">Atur sakelar lampu, tingkat kecerahan, dan warna cahaya</p>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <button id="btnMainLamp" class="toggle-btn active" type="button">
+                  <span>💡 Lampu Utama (Plafon)</span>
+                  <span id="mainLampState" class="toggle-pill">ON</span>
+                </button>
+              </div>
+
+              <div class="control-group">
+                <button id="btnBedLamp" class="toggle-btn active" type="button">
+                  <span>🛏 Lampu Tidur</span>
+                  <span id="bedLampState" class="toggle-pill">ON</span>
+                </button>
+              </div>
+              <div class="control-group">
+                <div class="slider-header">
+                  <label class="control-label" for="lampBrightness">Kecerahan Lampu</label>
+                  <strong id="brightnessValue" class="slider-val">85%</strong>
+                </div>
+                <input id="lampBrightness" class="range-slider" type="range" min="15" max="100" value="85" />
+              </div>
+
+              <div class="control-group">
+                <label class="control-label">Warna Cahaya Lampu</label>
+                <div class="segmented-grid">
+                  <button class="seg-btn lamp-color-btn active" data-color="white" type="button">Putih</button>
+                  <button class="seg-btn lamp-color-btn" data-color="warm" type="button">Warm</button>
+                  <button class="seg-btn lamp-color-btn" data-color="neon" type="button">Neon</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label">Waktu & Suasana Luar Jendela</label>
+                <div class="segmented-grid">
+                  <button class="seg-btn mode-btn active" data-mode="siang" type="button">☀ Siang</button>
+                  <button class="seg-btn mode-btn" data-mode="cozy" type="button">🌇 Sore</button>
+                  <button class="seg-btn mode-btn" data-mode="malam" type="button">🌙 Malam</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 3: SENSOR SUHU & KELEMBAPAN -->
+            <div id="tab-climate" class="tab-pane">
+              <div class="panel-top">
+                <div>
+                  <h2>Suhu & Kelembapan</h2>
+                  <p class="panel-desc">Sensor otomatis menyesuaikan kondisi AC & perangkat</p>
+                </div>
+              </div>
+
+              <div class="gauge-card">
+                <div class="gauge-top">
+                  <span>🌡 Suhu Aktual Ruangan</span>
+                  <strong id="liveTempBig">24.0°C</strong>
+                </div>
+                <div class="gauge-track">
+                  <div id="tempGaugeFill" class="gauge-fill temp-fill" style="width: 55%;"></div>
+                </div>
+                <span id="liveTempTrend" class="gauge-sub">Menuju target AC 22°C</span>
+              </div>
+
+              <div class="gauge-card">
+                <div class="gauge-top">
+                  <span>💧 Kelembapan Udara (RH)</span>
+                  <strong id="liveHumBig">55%</strong>
+                </div>
+                <div class="gauge-track">
+                  <div id="humGaugeFill" class="gauge-fill hum-fill" style="width: 55%;"></div>
+                </div>
+                <span id="liveHumStatus" class="gauge-sub">Kondisi Ideal & Nyaman (45%–60%)</span>
+              </div>
+
+              <div class="control-group">
+                <button id="btnHumidifier" class="toggle-btn" type="button">
+                  <span>🌫️ Humidifier (Penambah Lembap)</span>
+                  <span id="humidifierState" class="toggle-pill">OFF</span>
+                </button>
+              </div>
+
+              <div class="control-group">
+                <button id="btnDehumidifier" class="toggle-btn" type="button">
+                  <span>💨 Dehumidifier (Mode Kering)</span>
+                  <span id="dehumidifierState" class="toggle-pill">OFF</span>
+                </button>
+              </div>
+
+              <div class="control-group">
+                <div class="slider-header">
+                  <label class="control-label" for="targetHumSlider">Target Kelembapan Ideal</label>
+                  <strong id="targetHumValue" class="slider-val">55%</strong>
+                </div>
+                <input id="targetHumSlider" class="range-slider" type="range" min="35" max="75" value="55" />
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Kartu Monitor Sensor Langsung -->
+      <section id="sensor" class="sensor-grid">
+        <div class="sensor-card glass-card">
+          <div class="sensor-icon">🌡️</div>
+          <span class="sensor-label">Suhu Aktual Ruangan</span>
+          <strong id="statTemp" class="sensor-value">24.0°C</strong>
+          <p id="statTempSub" class="sensor-sub">Target AC: 22°C</p>
+        </div>
+
+        <div class="sensor-card glass-card">
+          <div class="sensor-icon">💧</div>
+          <span class="sensor-label">Kelembapan Udara</span>
+          <strong id="statHum" class="sensor-value">55%</strong>
+          <p id="statHumSub" class="sensor-sub">Ideal & Nyaman</p>
+        </div>
+
+        <div class="sensor-card glass-card">
+          <div class="sensor-icon">💡</div>
+          <span class="sensor-label">Sistem Pencahayaan</span>
+          <strong id="statLamp" class="sensor-value">85%</strong>
+          <p id="statLampSub" class="sensor-sub">Lampu Utama & Tidur ON</p>
+        </div>
+
+        <div class="sensor-card glass-card">
+          <div class="sensor-icon">❄️</div>
+          <span class="sensor-label">Sirkulasi Angin AC</span>
+          <strong id="statAc" class="sensor-value">Medium</strong>
+          <p id="statAcSub" class="sensor-sub">Swing Aktif • Inverter</p>
+        </div>
+      </section>
+
+      <!-- Daftar Unit Kamar -->
+      <section id="katalog" class="catalog-section">
+        <div class="catalog-top">
+          <div>
+            <span class="pill-badge">Eksplorasi Preset Ruangan</span>
+            <h2>Daftar Unit Kamar Tersedia</h2>
+            <p class="subtitle">Pilih unit untuk langsung menerapkan preset AC, lampu, suhu, dan kelembapan ke simulator di atas.</p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter Fasilitas Kamar">
+            <button class="filter-btn active" data-filter="all" type="button">Semua</button>
+            <button class="filter-btn" data-filter="ac-inverter" type="button">AC Inverter</button>
+            <button class="filter-btn" data-filter="smart-lamp" type="button">Smart Lamp</button>
+            <button class="filter-btn" data-filter="balkon" type="button">Balkon</button>
+            <button class="filter-btn" data-filter="km-dalam" type="button">KM Dalam</button>
+          </div>
+        </div>
+
+        <div id="roomGrid" class="room-grid"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p>© 2026 RentalRoom Smart — Sistem Simulasi Kamar Interaktif.</p>
+        <p>Dibangun dengan HTML, CSS & JavaScript</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Container Toast Notifikasi -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
