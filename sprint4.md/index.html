@@ -1,1 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RentalRoom Smart — Panel Kontrol Kamar Interaktif</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
 
+  <!-- HALAMAN LOG IN -->
+  <section id="authView" class="auth-view">
+    <div class="auth-card glass-card">
+      <div class="auth-header">
+        <div class="brand-icon lg">RR</div>
+        <span class="pill-badge">Smart Room Access</span>
+        <h1>Masuk ke RentalRoom</h1>
+        <p class="auth-subtitle">
+          Kelola AC berangin, pencahayaan pintar, sensor suhu, dan kelembapan kamar secara langsung.
+        </p>
+      </div>
+
+      <form id="loginForm" class="auth-form" autocomplete="off">
+        <div class="form-field">
+          <label for="loginUsername">Username</label>
+          <input id="loginUsername" type="text" placeholder="Masukkan username (contoh: admin)" required />
+        </div>
+
+        <div class="form-field">
+          <label for="loginPassword">Password</label>
+          <div class="password-wrap">
+            <input id="loginPassword" type="password" placeholder="Masukkan password (min. 4 karakter)" required />
+            <button id="togglePasswordBtn" class="icon-inline-btn" type="button" aria-label="Tampilkan Password">👁</button>
+          </div>
+        </div>
+
+        <p id="loginError" class="login-error" aria-live="polite"></p>
+
+        <button type="submit" class="btn btn-primary btn-full btn-lg">Log In ke Dashboard</button>
+
+        <div class="demo-box">
+          <span>Akun Demo: <strong>admin</strong> / <strong>123456</strong></span>
+          <button id="fillDemoBtn" type="button" class="link-btn">Isi Otomatis</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- HALAMAN UTAMA -->
+  <div id="appView" class="app-view hidden">
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="#simulasi" class="brand">
+          <span class="brand-icon">RR</span>
+          <span class="brand-text">Rental<strong>Room</strong></span>
+        </a>
+
+        <nav class="nav-links">
+          <a href="#simulasi">Simulasi Kamar</a>
+          <a href="#sensor">Monitor Sensor</a>
+          <a href="#katalog">Daftar Unit</a>
+        </nav>
+
+        <div class="nav-user-area">
+          <div class="user-pill">
+            <span id="navUserAvatar" class="user-avatar">A</span>
+            <div class="user-meta">
+              <strong id="navUserName">Admin</strong>
+              <span>Penghuni Aktif</span>
+            </div>
+          </div>
+          <button id="btnLogout" class="btn btn-danger" type="button">Log Out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="simulasi" class="hero-section">
+        <div class="section-header">
+          <div>
+            <div class="header-badges">
+              <span class="pill-badge">Smart Room Live Simulator</span>
+              <span id="activeRoomBadge" class="pill-badge accent">Unit Aktif: Studio Horizon Deluxe</span>
+            </div>
+            <h1>Kontrol AC, Lampu, Suhu & Kelembapan</h1>
+            <p class="subtitle">
+              Atur aliran angin AC, nyalakan lampu utama dan lampu tidur, serta pantau perubahan suhu dan kelembapan ruangan secara real-time.
+            </p>
+          </div>
+        </div>
+
+        <div class="simulator-grid">
+          <div id="roomStage" class="room-stage mode-siang">
+            <div id="roomDarkness" class="room-darkness"></div>
+            <div id="frostOverlay" class="frost-overlay"></div>
+            <div class="neon-strip"></div>
+
+            <div id="ceilingLamp" class="ceiling-lamp is-on">
+              <div class="ceiling-cord"></div>
+              <div class="ceiling-fixture">
+                <div class="ceiling-bulb"></div>
+              </div>
+              <div id="ceilingCone" class="ceiling-cone"></div>
+            </div>
+
+            <div class="wall-sensor">
+              <div class="wall-sensor-title">SENSOR KAMAR</div>
+              <div class="wall-sensor-row">
+                <span>🌡</span>
+                <strong id="wallTempVal">24.0°C</strong>
+              </div>
+              <div class="wall-sensor-row">
+                <span>💧</span>
+                <strong id="wallHumVal">55%</strong>
+              </div>
+            </div>
+
+            <div class="window-box">
+              <div class="sky-backdrop">
+                <div class="celestial-body"></div>
+                <div class="cloud cloud-1"></div>
+                <div class="cloud cloud-2"></div>
+                <div class="stars-layer"></div>
+              </div>
+              <div class="window-frame-grid"></div>
+              <div class="sunbeam"></div>
+              <div class="curtain-rod"></div>
+              <div class="curtain curtain-left">
+                <div class="curtain-fold"></div>
+                <div class="curtain-fold"></div>
+                <div class="curtain-fold"></div>
+              </div>
+              <div class="curtain curtain-right">
+                <div class="curtain-fold"></div>
+                <div class="curtain-fold"></div>
+                <div class="curtain-fold"></div>
+              </div>
+            </div>
+
+            <div id="acUnit" class="ac-unit is-on">
+              <div class="ac-top-line"></div>
+              <div class="ac-body">
+                <div class="ac-brand">AERO PRO INVERTER</div>
+                <div class="ac-indicators">
+                  <span class="ac-led" title="Status Power"></span>
+                  <span id="acLcdTemp" class="ac-lcd">22°C</span>
+                </div>
+              </div>
+              <div id="acVent" class="ac-vent">
+                <div class="ac-louver"></div>
+              </div>
+            </div>
+
+            <canvas id="windCanvas"></canvas>
+
+            <div class="room-interior">
+              <div class="potted-plant">
+                <div class="plant-leaves">
+                  <span class="leaf leaf-1"></span>
+                  <span class="leaf leaf-2"></span>
+                  <span class="leaf leaf-3"></span>
+                  <span class="leaf leaf-4"></span>
+                </div>
+                <div class="pot"></div>
+              </div>
+
+              <div id="humidifierUnit" class="humidifier-unit">
+                <div class="humidifier-nozzle"></div>
+                <div class="humidifier-body">
+                  <span class="humidifier-led"></span>
+                  <span class="humidifier-label">MIST</span>
+                </div>
+              </div>
+
+              <div class="bed-group">
+                <div class="headboard"></div>
+                <div class="pillow pillow-left"></div>
+                <div class="pillow pillow-right"></div>
+                <div class="mattress">
+                  <div class="duvet"></div>
+                </div>
+              </div>
+
+              <div class="nightstand-group">
+                <div id="bedsideLamp" class="bedside-lamp is-on">
+                  <div class="lamp-glow"></div>
+                  <div class="lamp-shade"></div>
+                  <div class="lamp-stand"></div>
+                </div>
+                <div class="nightstand">
+                  <div class="drawer"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="room-floor"></div>
+
+            <div class="stage-hud">
+              <div class="hud-chip">
+                <span class="hud-label">AC</span>
+                <strong id="hudPower">ON (22°C)</strong>
+              </div>
+              <div class="hud-chip">
+                <span class="hud-label">Suhu Ruang</span>
+                <strong id="hudActualTemp">24.0°C</strong>
+              </div>
+              <div class="hud-chip">
+                <span class="hud-label">Kelembapan</span>
+                <strong id="hudHumidity">55%</strong>
+              </div>
+              <div class="hud-chip">
+                <span class="hud-label">Lampu</span>
+                <strong id="hudLamp">Utama + Tidur</strong>
+              </div>
+              <div class="hud-chip">
+                <span class="hud-label">Waktu</span>
+                <strong id="hudTime">Siang</strong>
+              </div>
+            </div>
+          </div>
